@@ -236,7 +236,18 @@
         }
 
         /* Partículas da Kick no fundo */
-        .stream-particles { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
+        .live-status-strip { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:0 auto 20px; position:relative; z-index:11; }
+        .live-status-item { display:inline-flex; align-items:center; gap:8px; min-width:150px; padding:8px 12px; border:1px solid rgba(148,163,184,.35); border-radius:999px; background:rgba(5,12,20,.82); color:#cbd5e1; font-size:.85rem; font-weight:700; letter-spacing:.08em; }
+        .live-status-item .live-status-dot { width:9px; height:9px; border-radius:50%; background:#64748b; box-shadow:0 0 8px rgba(100,116,139,.45); }
+        .live-status-item .live-status-label { margin-left:auto; color:#94a3b8; }
+        .live-status-item.is-live[data-platform="kick"] { border-color:rgba(83,252,24,.65); color:#53fc18; box-shadow:0 0 12px rgba(83,252,24,.16); }
+        .live-status-item.is-live[data-platform="kick"] .live-status-dot { background:#53fc18; box-shadow:0 0 10px rgba(83,252,24,.85); animation:liveStatusPulse 1.4s ease-in-out infinite; }
+        .live-status-item.is-live[data-platform="kick"] .live-status-label { color:#53fc18; }
+        .live-status-item.is-live[data-platform="youtube"] { border-color:rgba(255,0,51,.65); color:#ff4d6d; box-shadow:0 0 12px rgba(255,0,51,.18); }
+        .live-status-item.is-live[data-platform="youtube"] .live-status-dot { background:#ff0033; box-shadow:0 0 10px rgba(255,0,51,.85); animation:liveStatusPulse 1.4s ease-in-out infinite; }
+        .live-status-item.is-live[data-platform="youtube"] .live-status-label { color:#ff4d6d; }
+        @keyframes liveStatusPulse { 50% { opacity:.5; transform:scale(.8); } }
+        @media (prefers-reduced-motion: reduce) { .live-status-item .live-status-dot { animation:none !important; } }        .stream-particles { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
         .stream-particle {
             position: absolute;
             top: 0;
@@ -254,6 +265,7 @@
             100% { transform: translate3d(var(--drift), -18vh, 0); opacity: 0; }
         }
         .stream-particle-kick { color: #53fc18; filter: drop-shadow(0 0 7px rgba(83,252,24,.55)); }
+        .stream-particle-youtube { color: #ff0033; filter: drop-shadow(0 0 7px rgba(255,0,51,.62)); }
         @media (max-width: 767px) {
             .stream-particle { position: absolute; font-size: 21px; animation: streamParticleRise var(--speed) linear var(--delay) infinite !important; animation-play-state: running !important; will-change: transform, opacity; }
         }
@@ -1002,6 +1014,12 @@
         <span class="stream-particle stream-particle-kick" style="--left:69%;--drift:-5vw;--speed:27s;--delay:-23s"><i class="fa-brands fa-kickstarter"></i></span>
         <span class="stream-particle stream-particle-kick" style="--left:79%;--drift:7vw;--speed:25s;--delay:-19s"><i class="fa-brands fa-kickstarter"></i></span>
         <span class="stream-particle stream-particle-kick" style="--left:89%;--drift:-8vw;--speed:30s;--delay:-4s"><i class="fa-brands fa-kickstarter"></i></span>
+            <span class="stream-particle stream-particle-youtube" style="--left:9%;--drift:-6vw;--speed:23s;--delay:-9s"><i class="fa-brands fa-youtube"></i></span>
+        <span class="stream-particle stream-particle-youtube" style="--left:25%;--drift:7vw;--speed:27s;--delay:-16s"><i class="fa-brands fa-youtube"></i></span>
+        <span class="stream-particle stream-particle-youtube" style="--left:41%;--drift:-8vw;--speed:25s;--delay:-4s"><i class="fa-brands fa-youtube"></i></span>
+        <span class="stream-particle stream-particle-youtube" style="--left:59%;--drift:6vw;--speed:29s;--delay:-20s"><i class="fa-brands fa-youtube"></i></span>
+        <span class="stream-particle stream-particle-youtube" style="--left:76%;--drift:-7vw;--speed:24s;--delay:-12s"><i class="fa-brands fa-youtube"></i></span>
+        <span class="stream-particle stream-particle-youtube" style="--left:94%;--drift:5vw;--speed:28s;--delay:-23s"><i class="fa-brands fa-youtube"></i></span>
     </div>
 
     
@@ -1239,12 +1257,15 @@
             </div>
         </section>
         <!-- Redes / Links -->
-        <div class="social-links flex flex-wrap justify-center gap-6 fade-in-up" style="animation-delay: 2.0s;">
+        <div class="live-status-strip" aria-label="Status das transmissões">
+            <div class="live-status-item" data-platform="kick" aria-live="polite"><i class="fa-brands fa-kickstarter" aria-hidden="true"></i><span>Kick</span><span class="live-status-dot" aria-hidden="true"></span><span class="live-status-label">CONSULTANDO</span></div>
+            <div class="live-status-item" data-platform="youtube" aria-live="polite"><i class="fa-brands fa-youtube" aria-hidden="true"></i><span>YouTube</span><span class="live-status-dot" aria-hidden="true"></span><span class="live-status-label">CONSULTANDO</span></div>
+        </div>        <div class="social-links flex flex-wrap justify-center gap-6 fade-in-up" style="animation-delay: 2.0s;">
             <a href="https://kick.com/al1ss0nl" target="_blank" class="btn-social btn-kick social-glint social-glint-kick clip-hex-sm px-8 py-4 flex items-center gap-3 text-lg font-bold min-w-[200px] justify-center group border border-[#53fc18] text-[#53fc18] hover:bg-[#53fc18] hover:text-black transition-all duration-300">
                 <i class="fa-brands fa-kickstarter text-2xl group-hover:animate-pulse"></i><span class="social-link-label social-link-kick">Assistir na Kick</span>
             </a>
             <a href="https://www.youtube.com/al1ss0n" target="_blank" class="social-glint social-glint-youtube clip-hex-sm px-8 py-4 flex items-center gap-3 text-lg font-bold min-w-[200px] justify-center group border border-[#ff0000] text-[#ff0000] hover:bg-[#ff0000] hover:text-white transition-all duration-300">
-                <i class="fa-brands fa-youtube text-2xl group-hover:animate-pulse"></i><span class="social-link-label social-link-youtube">Canal do YouTube</span>
+                <i class="fa-brands fa-youtube text-2xl group-hover:animate-pulse"></i><span class="social-link-label social-link-youtube">Assistir no YouTube</span>
             </a>
             <a href="https://www.instagram.com/al1ss0nl" target="_blank" class="social-glint social-glint-instagram clip-hex-sm px-8 py-4 flex items-center gap-3 text-lg font-bold min-w-[200px] justify-center group border border-[#c13584] text-[#c13584] hover:text-white hover:border-transparent hover:bg-gradient-to-r hover:from-purple-600 hover:to-yellow-400 transition-all duration-300">
                 <i class="fa-brands fa-instagram text-2xl group-hover:animate-pulse"></i><span class="social-link-label social-link-instagram">Seguir no Insta</span>
@@ -1302,5 +1323,6 @@
     </script>
 
 
+    <script src="../live-status.js"></script>
 </body>
 </html>
